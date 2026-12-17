@@ -55,6 +55,8 @@ class HarvestMetadataApiController(BaseApiController):
 
         if not content:
             abort(404)
+        elif not content.startswith("<"):
+            abort(415, "Content is not XML")
 
         xslt_package, xslt_path = self._get_xslt()
         out = util.transform_to_html(content, xslt_package, xslt_path)
@@ -68,6 +70,8 @@ class HarvestMetadataApiController(BaseApiController):
 
         if content is None:
             abort(404)
+        elif not content.startswith("<"):
+            return abort(415, "Content is not XML")
 
         xslt_package, xslt_path = self._get_xslt(original=True)
 
