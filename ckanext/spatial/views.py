@@ -42,6 +42,8 @@ def display_html(id):
 
     if not content:
         return tk.abort(404)
+    elif not content.startswith("<"):
+        return tk.abort(415, "Content is not XML")
     headers = {"Content-Type": "text/html; charset=utf-8"}
 
     xslt_package, xslt_path = util.get_xslt()
@@ -54,6 +56,8 @@ def display_html_original(id):
 
     if content is None:
         return tk.abort(404)
+    elif not content.startswith("<"):
+        return tk.abort(415, "Content is not XML")
     headers = {"Content-Type": "text/html; charset=utf-8"}
 
     xslt_package, xslt_path = util.get_xslt(original=True)
